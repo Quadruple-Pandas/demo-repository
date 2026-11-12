@@ -1,0 +1,4 @@
+venv/
+__pycache__/
+recipes/*.csv
+data/*.csv
