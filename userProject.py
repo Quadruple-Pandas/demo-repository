@@ -1,62 +1,92 @@
-#wrong file.
-
 import search
 
 
-#(implemented 11/16)
-
 def userInput():
-
-    choice = ''
+    # This keeps the program running until the user chooses to quit
     confirm_quit = False
-    
+
     while not confirm_quit:
-        print("Welcome! Choose an option below\n-------------------------")
-    
-    
-        choice = input("(F) How do you feel? - (H) Feeling hungry?\n Choose here (press Q to quit): ").upper()
+        print("\nWelcome! Choose an option below")
+        print("-------------------------")
 
-        if (choice == 'F'):
-            user_description = input(str("Describe your mood: "))
+        choice = input(
+            "(F) How do you feel? - "
+            "(H) Feeling hungry?\n"
+            "Choose here (press Q to quit): "
+        ).upper()
+
+        if choice == "F":
+            # Ask the user for a mood and search for matching songs
+            user_description = input("Describe your mood: ")
             userMood(user_description)
-            
-        elif (choice == 'H'):
-            user_description = input(str("What ingredients do you have: "))
+
+        elif choice == "H":
+            # Ask the user for ingredients and search for recipes
+            user_description = input(
+                "What ingredients do you have? "
+            )
             userIngredients(user_description)
-            
 
-        elif (choice == 'Q'):
-            choice_confirm = input("You are about to quit the program. Confirm? Y/N: ").upper()
+        elif choice == "Q":
+            # Ask the user to confirm before closing the program
+            choice_confirm = input(
+                "You are about to quit the program. Confirm? Y/N: "
+            ).upper()
 
-            if (choice_confirm == 'N'):
-                confirm_quit = False
-                print("Returning to program...\n")
-                
-            elif (choice_confirm == 'Y'):
+            if choice_confirm == "Y":
                 confirm_quit = True
                 print("Exiting... Goodbye!")
-                
+
+            elif choice_confirm == "N":
+                print("Returning to program...")
+
+        else:
+            # This lets the user know if they typed an invalid option
+            print("Please choose F, H, or Q.")
 
 
 def userIngredients(ingredient_string):
-    '''userIngredients converts input into a list of chars then a list of strings'''
-        
-    ingredient_lst = [item.strip()for item in ingredient_string.split(",") if item.strip()]
-    print(f"You have {len(ingredient_lst)} ingredients. \n{ingredient_lst}\n")
+    # Separate the ingredients wherever the user types a comma
+    ingredient_lst = [
+        item.strip()
+        for item in ingredient_string.split(",")
+        if item.strip()
+    ]
+
+    print(f"\nYou have {len(ingredient_lst)} ingredients:")
+    print(ingredient_lst)
+    print("\nSearching for recipes...\n")
+
+    # Send the ingredients to the recipe recommendation function
     results = search.recipe(ingredient_lst)
+
+    # Display the recipe results one at a time
+    for number, result in enumerate(results, start=1):
+        print(f"{number}. {result}")
 
 
 def userMood(mood_string):
-    '''userMood converts input into a list of chars then a list of strings. if word is present or any variant, return music'''
-    mood_lst = [mood.strip()for mood in mood_string.split(",") if mood.strip()]
-    print("Searching for songs that fit...\n")
-    #results = search.songs(mood_lst)
+    # Separate the mood description into individual words or phrases
+    mood_lst = [
+        mood.strip()
+        for mood in mood_string.split(",")
+        if mood.strip()
+    ]
+
+    print("\nSearching for songs that fit...\n")
+
+    # Send the mood to the song recommendation function
+    results = search.songs(mood_lst)
+
+    # Display the song results one at a time
+    for number, result in enumerate(results, start=1):
+        print(f"{number}. {result}")
 
 
 def main():
+    # Start the menu when the program is run
+    userInput()
 
-    userInput() #activate once to prevent the user from going back in even if confirmed
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
-    
