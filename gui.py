@@ -24,7 +24,11 @@ def recommend_recipes(ingredients):
         if item.strip()
     ]
 
-    results = search.recipe(ingredient_list)
+# If user inputs an invalid or weird ingredient not in dataset
+    try:
+        results = search.recipe(ingredient_list)
+    except ValueError as e:
+        return str(e)
 
     return "\n".join(
         f"{number}. {result}"

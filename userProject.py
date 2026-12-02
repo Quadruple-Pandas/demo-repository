@@ -62,7 +62,11 @@ def userIngredients(ingredient_string):
     print("\nSearching for recipes...\n")
 
     # Send the ingredients to the recipe recommendation function
-    results = search.recipe(ingredient_lst)
+    try:
+        results = search.recipe(ingredient_lst)
+    except ValueError as error:
+        print(error)
+        return
 
     # Display the recipe results one at a time
     for number, result in enumerate(results, start=1):

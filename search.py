@@ -12,8 +12,25 @@ recipe_embeddings = np.load("recipe_embeddings.npy")
 songs_data = pd.read_pickle("songs_clean.pkl")
 song_embeddings = np.load("song_embeddings.npy")
 
+#Check for nonsensical ingredients
+valid_ingredients = {
+    " ".join(ingredient.upper().split())
+    for ingredients in recipes["ingredients_clean"].dropna()
+    for ingredient in ingredients.split(",")
+    if ingredient.strip()
+}
+
+def unknown_ingredients(ingredients):
+    return [ingredient.strip() for ingredient in ingredients if " ".join(ingredient.upper().split()) not in known_ingredients]
+
 
 def recipe(ingredients):
+    unknown = unknown_ingredients(ingredients)
+    
+    if unknown:
+        stringI = "ingredient" if len(unknown) == 1 else "ingredients"
+        raise ValueError(f"Unknown {stringI}: {', '.join(unknown)}")
+
     # Turn the ingredients into one sentence for the model
     query = ", ".join(ingredients)
 
