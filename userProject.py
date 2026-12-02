@@ -52,6 +52,10 @@ def userIngredients(ingredient_string):
         for item in ingredient_string.split(",")
         if item.strip()
     ]
+    
+    if not ingredient_lst:
+        print("Please enter at least one ingredient.")
+        return
 
     print(f"\nYou have {len(ingredient_lst)} ingredients:")
     print(ingredient_lst)
@@ -72,6 +76,10 @@ def userMood(mood_string):
         for mood in mood_string.split(",")
         if mood.strip()
     ]
+
+    if not mood_lst:
+        print("Please enter a mood.")
+        return
 
     print("\nSearching for songs that fit...\n")
 
